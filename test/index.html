@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>GitHub Pages 连接测试</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --subtle: #f6f8fa;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --ok-bg: #dafbe1;
+      --ok-border: #82e596;
+      --ok-text: #1a7f37;
+      --mono-bg: #eff1f3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --subtle: #0d1117;
+        --text: #e6edf3;
+        --muted: #9198a1;
+        --border: #30363d;
+        --accent: #4493f8;
+        --accent-hover: #58a6ff;
+        --ok-bg: #12261e;
+        --ok-border: #238636;
+        --ok-text: #3fb950;
+        --mono-bg: #21262d;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+    code {
+      background: var(--mono-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 8px 12px;
+      font-size: 13.5px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      word-break: break-all;
+    }
+    .k {
+      color: var(--muted);
+    }
+    .v {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 16px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: var(--accent-hover);
+    }
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 480px) {
+      .card {
+        padding: 18px 16px;
+      }
+      .kv {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+      .k {
+        margin-top: 6px;
+        font-size: 12px;
+      }
+      .k:first-child {
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="badge">● 已通过 GitHub Pages 正常加载</div>
+      <h1>GitHub Pages 连接测试</h1>
+      <p class="lead">当前页面为纯静态独立 HTML，未引用外部 CDN 或第三方资源，可用于验证桌面浏览器与手机端微信的打开速度和渲染效果。</p>
+    </section>
+
+    <section class="card">
+      <h2>已核对的托管配置</h2>
+      <ul>
+        <li><strong>HTTPS 静态分发</strong>：默认启用 HTTPS，HTML、CSS、内联脚本均可直接加载。</li>
+        <li><strong>已启用 <code>.nojekyll</code></strong>：跳过 Jekyll 处理，避免下划线开头的资源目录或静态文件被忽略。</li>
+        <li><strong>相对路径规范</strong>：子目录页面引用图片或音视频时统一使用 <code>./assets/...</code>，不要写成以 <code>/</code> 开头的根绝对路径。</li>
+        <li><strong>容量与单文件上限</strong>：通过本地 <code>git push</code> 推送时单文件上限 <strong>100 MiB</strong>（网页端拖拽仅限 25 MiB），整站发布上限 <strong>1 GB</strong>。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>脚本与环境自检</h2>
+      <div class="kv">
+        <span class="k">脚本执行</span>
+        <span class="v" id="js-status">检测中…</span>
+        <span class="k">当前地址</span>
+        <span class="v" id="page-url">-</span>
+        <span class="k">视口尺寸</span>
+        <span class="v" id="viewport-size">-</span>
+        <span class="k">加载时间</span>
+        <span class="v" id="load-time">-</span>
+      </div>
+      <div class="actions">
+        <button type="button" id="copy-btn">复制当前链接</button>
+        <span class="hint" id="copy-hint"></span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const jsStatus = document.getElementById('js-status');
+      const pageUrl = document.getElementById('page-url');
+      const viewportSize = document.getElementById('viewport-size');
+      const loadTime = document.getElementById('load-time');
+      const copyBtn = document.getElementById('copy-btn');
+      const copyHint = document.getElementById('copy-hint');
+
+      function updateViewport() {
+        viewportSize.textContent = window.innerWidth + ' × ' + window.innerHeight + ' px (DPR ' + (window.devicePixelRatio || 1) + ')';
+      }
+
+      jsStatus.textContent = '正常（内联 JS 已运行）';
+      pageUrl.textContent = window.location.href;
+      loadTime.textContent = new Date().toLocaleString('zh-CN', { hour12: false });
+      updateViewport();
+      window.addEventListener('resize', updateViewport);
+
+      copyBtn.addEventListener('click', function () {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            copyHint.textContent = '已复制到剪贴板';
+          }, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          const input = document.createElement('textarea');
+          input.value = url;
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
+          try {
+            document.execCommand('copy');
+            copyHint.textContent = '已复制到剪贴板';
+          } catch (e) {
+            copyHint.textContent = '复制失败，请手动复制上方地址';
+          }
+          document.body.removeChild(input);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
